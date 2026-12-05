@@ -1,0 +1,7 @@
+{
+  "name": "nequiando",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,52 @@
+@if (variant() === 'field') {
+  <button
+    type="button"
+    class="flex min-h-16 w-full items-center gap-3 rounded-xl bg-nequi-field px-5 text-left"
+    [attr.aria-label]="label() + ' ' + display()"
+    (click)="open.set(true)"
+  >
+    <span class="flex flex-1 flex-col">
+      <span class="text-xs text-nequi-muted">{{ label() }}</span>
+      <span class="text-[17px] font-medium text-nequi-ink">{{ display() }}</span>
+    </span>
+    <ion-icon name="calendar-outline" class="text-2xl text-nequi-ink" aria-hidden="true" />
+  </button>
+} @else {
+  <button
+    type="button"
+    class="relative flex size-12 items-center justify-center rounded-xl"
+    [attr.aria-label]="label()"
+    (click)="open.set(true)"
+  >
+    <ion-icon name="calendar-outline" class="text-2xl text-nequi-ink" aria-hidden="true" />
+    @if (value()) {
+      <span class="absolute top-2.5 right-2.5 size-2 rounded-full bg-nequi-magenta" aria-hidden="true"></span>
+    }
+  </button>
+}
+
+<ion-modal
+  class="app-sheet"
+  [isOpen]="open()"
+  [breakpoints]="[0, 0.75]"
+  [initialBreakpoint]="0.75"
+  (didDismiss)="open.set(false)"
+>
+  <ng-template>
+    <div class="flex flex-col gap-3 px-4 pt-6 pb-4">
+      <h2 class="text-xl font-bold text-nequi-ink">{{ label() }}</h2>
+      <ion-datetime
+        class="mx-auto"
+        presentation="date"
+        locale="es-CO"
+        color="primary"
+        [firstDayOfWeek]="1"
+        [value]="value()"
+        (ionChange)="pick($event)"
+      />
+      @if (clearable()) {
+        <app-button variant="outline" [block]="true" (pressed)="clear()">Todos los días</app-button>
+      }
+    </div>
+  </ng-template>
+</ion-modal>

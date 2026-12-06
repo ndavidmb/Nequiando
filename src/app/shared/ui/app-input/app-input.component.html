@@ -1,0 +1,43 @@
+<div
+  class="flex items-center gap-3 rounded-xl bg-nequi-field px-5"
+  [class.min-h-16]="variant() === 'field'"
+  [class.min-h-12]="variant() === 'search'"
+>
+  @if (variant() === 'search') {
+    <ion-icon name="search-outline" class="shrink-0 text-2xl text-nequi-muted" aria-hidden="true" />
+  }
+  <ng-content select="[slot=start]" />
+  <span class="relative flex min-w-0 flex-1 flex-col justify-center self-stretch">
+    <input
+      #field
+      class="peer w-full bg-transparent text-[17px] font-medium text-nequi-ink outline-none"
+      [class.pt-4]="variant() === 'field'"
+      [class.placeholder:text-transparent]="variant() === 'field'"
+      [class.placeholder:text-nequi-muted]="variant() === 'search'"
+      [placeholder]="label()"
+      [attr.aria-label]="label()"
+      [attr.aria-invalid]="error() ? true : null"
+      [enterKeyHint]="enterKeyHint()"
+      autocomplete="off"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (focus)="focused.emit()"
+      (blur)="blurred.emit()"
+    />
+    @if (variant() === 'field') {
+      <!-- Label flotante: grande cuando está vacío, pequeño arriba con foco o con texto -->
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 truncate text-[17px] text-nequi-ink transition-all peer-focus:top-2.5 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-nequi-muted peer-not-placeholder-shown:top-2.5 peer-not-placeholder-shown:translate-y-0 peer-not-placeholder-shown:text-xs peer-not-placeholder-shown:text-nequi-muted"
+      >
+        {{ label() }}
+      </span>
+    }
+  </span>
+  <ng-content select="[slot=end]" />
+</div>
+@if (error() ?? helper(); as text) {
+  <p class="mt-2 px-1 text-sm" [class.text-nequi-danger]="!!error()" [class.text-nequi-muted]="!error()">
+    {{ text }}
+  </p>
+}

@@ -1,0 +1,33 @@
+<app-input
+  [label]="label()"
+  [helper]="helper()"
+  [value]="value()"
+  (valueChange)="onType($event)"
+  (keyPressed)="onKey($event)"
+  (submitted)="submitted.emit()"
+  (blurred)="open.set(false)"
+/>
+@if (expanded()) {
+  <ul
+    role="listbox"
+    [attr.aria-label]="label()"
+    class="absolute inset-x-0 top-[68px] z-10 overflow-hidden rounded-md border border-nequi-line bg-white shadow-[0_2px_4px_rgba(32,0,32,0.08)]"
+  >
+    @for (suggestion of suggestions(); track suggestion.label; let i = $index) {
+      <li
+        role="option"
+        tabindex="-1"
+        [id]="optionId(i)"
+        [attr.aria-selected]="i === active()"
+        class="flex min-h-12 cursor-pointer items-center px-5 text-base font-medium text-nequi-ink"
+        [class.bg-nequi-field]="i === active()"
+        [class.text-nequi-magenta]="suggestion.create"
+        (mousedown)="$event.preventDefault()"
+        (click)="choose(suggestion)"
+        (keydown.enter)="choose(suggestion)"
+      >
+        {{ suggestion.label }}
+      </li>
+    }
+  </ul>
+}

@@ -110,6 +110,8 @@ Ejemplo: `TaskItemComponent` emite `toggled` y `removed`; `TasksPage` llama `sto
 
 ## Pruebas
 
+Estrategia completa, TDD y plantillas → skill `pruebas`.
+
 - Cada store, función pura, repositorio y componente lleva su `*.spec.ts` al lado (Vitest con `ng test`).
 - Prioridad: reglas del store y funciones puras (agrupación por día, unicidad de categoría, eliminación con reasignación) > dumb components > pages.
 - En specs de stores, sustituye `StorageService` por un fake en memoria con `TestBed.overrideProvider`.

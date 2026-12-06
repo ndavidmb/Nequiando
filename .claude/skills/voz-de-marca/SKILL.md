@@ -102,6 +102,12 @@ Estos dos textos los definió el usuario. Si crees que conviene acercarlos a la 
 | Confirmar | Eliminar categoría |
 | Toast | Categoría eliminada |
 
+### Mantenimiento
+| Dónde | Texto |
+|---|---|
+| Título | Estamos haciendo mejoras |
+| Mensaje | Nequiando vuelve en un ratico. Tus tareas siguen guardadas en tu celular. |
+
 ### Errores genéricos
 | Caso | Texto |
 |---|---|

@@ -50,6 +50,7 @@ src/app/
 /tareas            → shell › TasksPage        (tab)
 /categorias        → shell › CategoriesPage   (tab)
 /tareas/nueva      → NewTaskPage              (pantalla completa, sin tab bar, con flecha atrás)
+/mantenimiento     → MaintenancePage          (pantalla completa, sin tab bar; flag maintenance_mode)
 ''                 → redirect a /tareas
 ```
 

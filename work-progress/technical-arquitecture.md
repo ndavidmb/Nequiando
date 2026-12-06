@@ -39,6 +39,7 @@ Patrones de diseño implementados:
 1. Considero que no es necesario hacer las categorías complejas, puede ser una lista de string que va almacenando los nombres como KEY única, la opción de eliminar categoría usa TasksStore.
 2. Trato de utilizar un diseño minimalista, tratando de evitar muchas pantallas y muchos clicks para el usuario.
 3. Para agrupar las tareas por categoría usar Object.groupBy de javascript.
+4. Usar feature-flags como servicio, sin que se entienda que es Firebase Config, así si se utiliza una futura librería de los feature-flags se puede actualizar solo este archivo, haciendo todo lo relacionado a la librería privado usando encapsulación, y exponiendo solo los feature flags como signal.
 
 ## Rendimiento.
 Principio: con muchas tareas el cuello de botella es el render del DOM y la persistencia, no las iteraciones. Recorrer 10.000 tareas toma ~1 ms; pintar 10.000 `ion-item` toma segundos. Prioridad: virtual scroll → `track` + OnPush/computed → persistencia → estado normalizado e índices → lazy routes.

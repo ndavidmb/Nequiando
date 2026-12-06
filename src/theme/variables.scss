@@ -1,2 +1,63 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// Tema de Ionic con los tokens de Nequiando (skill sistema-diseno).
+:root {
+  --ion-font-family: 'Manrope Variable', system-ui, sans-serif;
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #200020;
+  --ion-text-color-rgb: 32, 0, 32;
+  --ion-toolbar-background: #ffffff;
+  --ion-item-background: #ffffff;
+
+  --ion-color-primary: #da0081;
+  --ion-color-primary-rgb: 218, 0, 129;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #b5006b;
+  --ion-color-primary-tint: #de1a8e;
+
+  --ion-color-danger: #e0264b;
+  --ion-color-danger-rgb: 224, 38, 75;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #c52142;
+  --ion-color-danger-tint: #e33c5d;
+
+  --ion-color-dark: #200020;
+  --ion-color-dark-rgb: 32, 0, 32;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1c001c;
+  --ion-color-dark-tint: #361a36;
+}
+
+// Toast de confirmación: fondo ink, encima de la barra flotante.
+ion-toast.app-toast {
+  --background: #200020;
+  --color: #ffffff;
+  --border-radius: 12px;
+}
+
+// Modales hoja: esquinas superiores redondeadas.
+ion-modal.app-sheet {
+  --border-radius: 16px;
+  --background: #ffffff;
+}
+
+// Modales de categoría: hoja inferior que se ajusta a su contenido (receta de Ionic "auto height").
+ion-modal.app-bottom-sheet {
+  --height: auto;
+  --width: 100%;
+  --border-radius: 16px 16px 0 0;
+  align-items: flex-end;
+
+  .ion-page {
+    position: relative;
+    display: block;
+    contain: content;
+  }
+}
+
+// El toast va encima de la barra inferior flotante (y del botón Guardar en Nueva tarea).
+ion-toast.app-toast {
+  transform: translateY(-88px);
+}

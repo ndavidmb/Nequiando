@@ -1,7 +1,56 @@
-/* Tailwind CSS v4 – preflight disabled so it doesn't clash with Ionic's base styles */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+/*
+ * Orden de capas: Ionic primero y las utilidades de Tailwind al final, para que estas ganen.
+ * Tailwind v4 sin preflight, para no chocar con los estilos base de Ionic.
+ */
+@layer theme, ionic, base, components, utilities;
 
-/* Ionic dark mode (system) -> Tailwind `dark:` variant */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Core CSS required for Ionic components to work properly */
+@import '@ionic/angular/css/core.css' layer(ionic);
+
+/* Basic CSS for apps built with Ionic */
+@import '@ionic/angular/css/normalize.css' layer(ionic);
+@import '@ionic/angular/css/structure.css' layer(ionic);
+@import '@ionic/angular/css/typography.css' layer(ionic);
+@import '@ionic/angular/css/display.css' layer(ionic);
+
+/* Optional CSS utils */
+@import '@ionic/angular/css/padding.css' layer(ionic);
+@import '@ionic/angular/css/float-elements.css' layer(ionic);
+@import '@ionic/angular/css/text-alignment.css' layer(ionic);
+@import '@ionic/angular/css/text-transformation.css' layer(ionic);
+@import '@ionic/angular/css/flex-utils.css' layer(ionic);
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Tokens de Nequiando (skill sistema-diseno). Solo tema claro, como Nequi. */
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --color-nequi-magenta: #da0081;
+  --color-nequi-magenta-pressed: #b5006b;
+  --color-nequi-magenta-disabled: #f07ec2;
+  --color-nequi-ink: #200020;
+  --color-nequi-muted: #7b6f7a;
+  --color-nequi-field: #fbf5f9;
+  --color-nequi-lilac: #eee8f6;
+  --color-nequi-line: #e6e1e6;
+  --color-nequi-success: #00a859;
+  --color-nequi-danger: #e0264b;
+}
+
+/* Reset mínimo de controles nativos (no hay preflight): los estilos los ponen las utilidades. */
+@layer base {
+  button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  input {
+    border: 0;
+    font: inherit;
+  }
+}

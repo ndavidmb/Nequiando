@@ -1,7 +1,7 @@
 <ion-tabs (ionTabsDidChange)="onTabChange($event)">
   <ion-tab-bar
     slot="bottom"
-    class="h-auto items-center gap-3 px-4 pt-2 pb-4 [--background:transparent] [--border:none] [contain:none]"
+    class="h-auto items-center gap-3 px-4 pt-2 pb-4 [--background:transparent] [--border:none] contain-none"
   >
     <div
       class="flex flex-1 gap-1 rounded-2xl border border-nequi-line bg-white p-1.5 shadow-[0_4px_12px_rgba(32,0,32,0.12)]"
@@ -9,7 +9,7 @@
       @for (item of tabs; track item.tab) {
       <ion-tab-button
         [tab]="item.tab"
-        class="h-[52px] flex-1 rounded-xl [--color-selected:var(--color-nequi-ink)] [--color:var(--color-nequi-ink)] [--padding-end:0] [--padding-start:0]"
+        class="h-13 flex-1 rounded-xl [--color-selected:var(--color-nequi-ink)] [--color:var(--color-nequi-ink)] [--padding-end:0] [--padding-start:0]"
         [class.bg-nequi-lilac]="selected() === item.tab"
       >
         <ion-icon [name]="selected() === item.tab ? item.activeIcon : item.icon" aria-hidden="true" />

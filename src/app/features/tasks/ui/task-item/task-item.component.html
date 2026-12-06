@@ -1,0 +1,33 @@
+<ion-item-sliding>
+  <!-- Deslizar de derecha a izquierda revela las opciones del lado "end" -->
+  <ion-item-options side="end" (ionSwipe)="removed.emit(task().id)">
+    <ion-item-option
+      color="danger"
+      [expandable]="true"
+      class="font-semibold normal-case"
+      (click)="removed.emit(task().id)"
+    >
+      Eliminar
+    </ion-item-option>
+  </ion-item-options>
+
+  <ion-item
+    lines="none"
+    class="[--background:transparent] [--inner-padding-end:0] [--min-height:0] [--padding-bottom:4px] [--padding-start:0]"
+  >
+    <app-list-item class="w-full">
+      <span [class.line-through]="task().completed" [class.text-nequi-muted]="task().completed">{{
+        task().title
+      }}</span>
+      @if (task().category; as category) {
+        <span slot="subtitle">{{ category }}</span>
+      }
+      <app-checkbox
+        slot="end"
+        [checked]="task().completed"
+        [label]="checkboxLabel()"
+        (checkedChange)="toggled.emit(task().id)"
+      />
+    </app-list-item>
+  </ion-item>
+</ion-item-sliding>

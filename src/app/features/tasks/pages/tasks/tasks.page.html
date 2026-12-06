@@ -1,0 +1,28 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="flex flex-col gap-3 border-b border-nequi-line px-4 pt-4 pb-3">
+      <h1 class="m-0 text-[28px] font-bold text-nequi-ink">Tus tareas</h1>
+      <app-task-filters
+        [filters]="tasks.filters()"
+        [categories]="categories.categories()"
+        (filtersChange)="tasks.setFilters($event)"
+      />
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (tasks.status() !== 'ready') {
+  <div class="flex justify-center p-8">
+    <ion-spinner name="crescent" color="primary" aria-label="Cargando tus tareas" />
+  </div>
+  } @else {
+  <app-task-list
+    class="px-4 pb-6"
+    [groups]="tasks.groupedTasks()"
+    [hasTasks]="tasks.hasTasks()"
+    (toggled)="toggle($event)"
+    (removed)="remove($event)"
+  />
+  }
+</ion-content>

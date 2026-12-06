@@ -1,0 +1,40 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <button
+      slot="start"
+      type="button"
+      aria-label="Volver"
+      class="ml-2 flex size-12 items-center justify-center rounded-xl"
+      (click)="back()"
+    >
+      <ion-icon name="arrow-back-outline" class="text-2xl text-nequi-ink" aria-hidden="true" />
+    </button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="flex flex-col gap-3 px-4 pt-2 pb-6">
+    <h1 class="m-0 mb-3 text-[28px] font-bold text-nequi-ink">Crea una tarea</h1>
+
+    <app-input label="¿Qué tienes pendiente?" [(value)]="title" (submitted)="save()" />
+
+    <app-calendar label="¿Para cuándo?" [(value)]="date" />
+
+    <app-input-autocomplete
+      label="Categoría (opcional)"
+      helper="Escribe una nueva o elige una que ya tengas"
+      [options]="categories.categories()"
+      [(value)]="category"
+    />
+
+    <app-list-item variant="outline">
+      <app-toggle [(checked)]="createAnother">Crear otra después de esta</app-toggle>
+    </app-list-item>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <div class="p-4">
+    <app-button [block]="true" [disabled]="!canSave()" (pressed)="save()">Guardar</app-button>
+  </div>
+</ion-footer>

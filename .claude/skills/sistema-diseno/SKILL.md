@@ -44,6 +44,9 @@ Defínelos una sola vez en `src/tailwind.css` (`@theme`) y en `src/theme/variabl
 - **Espaciado:** margen lateral de página 16px (`px-4`), separación entre campos 12px (`gap-3`), padding interno de tarjeta 20px.
 - **Iconos:** ionicons en variante `-outline` (trazo fino, como en Nequi), 24px; magenta dentro de tarjetas de categoría, `nequi-ink` en el resto.
 - **Táctil:** toda zona tocable mide 48×48px o más; el checkbox de tarea es grande (ver componentes).
+- **Capas CSS:** el CSS global de Ionic se importa en `src/tailwind.css` dentro de `@layer ionic`, antes de las utilidades. No lo importes sin capa en `global.scss`: el `normalize.css` de Ionic (`button { border-radius: 0; padding: 0; border: 0 }`) le ganaría a `rounded-xl`, `px-5`, `border-*`. Sin preflight, `tailwind.css` trae un reset mínimo de `button` e `input` en `@layer base`.
+- **Variables de Ionic desde Tailwind:** usa propiedades arbitrarias en el HTML (`[--background:transparent]`, `[--track-background-checked:var(--color-nequi-magenta)]`) en lugar de un `.scss`.
+- `ion-tab-bar` trae `contain: strict`: para que tome la altura de su contenido necesita `h-auto [contain:none]`.
 - **Solo tema claro**, como Nequi. Quita `@import '@ionic/angular/css/palettes/dark.system.css'` de `global.scss` y la variante `dark` de `tailwind.css`.
 
 ## Componentes de marca (`shared/ui/`)
@@ -76,11 +79,11 @@ Si una pantalla necesita un componente que no está aquí, primero evalúa si es
 - Divisor `border-b border-nequi-line` bajo el header.
 - Separadores de día como el "Hoy" de Movimientos (`text-xl text-nequi-muted`, `mt-4 mb-2`).
 - Cada tarea es un `AppListItem variant="card"` con el título, la categoría como subtítulo y `AppCheckbox` al final. Completada: título con `line-through` y `text-nequi-muted`.
-- Deslizar a la derecha revela "Eliminar" en `nequi-danger`.
+- Deslizar de derecha a izquierda revela "Eliminar" en `nequi-danger` (`ion-item-options side="end"`, con `normal-case` porque Ionic lo pone en mayúsculas en modo md).
 
 ### Categorías (como Servicios)
 - Título grande y lista de `AppListItem variant="card"`: icono `pricetag-outline` magenta en `start`, nombre y número de tareas en `subtitle`.
-- Deslizar a la derecha para eliminar; mantener presionado para renombrar (`appLongPress`, 500ms, con vibración háptica si está disponible).
+- Deslizar de derecha a izquierda para eliminar; mantener presionado para renombrar (`appLongPress`, 500ms, con vibración háptica si está disponible).
 
 ### Formulario de nueva tarea (como Envía plata)
 - Sin tab bar. Arriba, flecha atrás (`arrow-back-outline`); luego título grande y los campos apilados con `gap-3`.
@@ -94,6 +97,7 @@ Si una pantalla necesita un componente que no está aquí, primero evalúa si es
 ### Estados
 - **Cargando:** `ion-spinner name="crescent"` color primary, centrado. Nunca una pantalla en blanco.
 - **Vacío:** `AppEmptyState` (los textos están en `funcionalidades` y en `voz-de-marca`).
+- **Sonido:** al completar una tarea suena `src/assets/sounds/awo.mp3` con `SoundService` (`core/feedback/`). Los sonidos van en `src/assets/sounds/`, no en `resources/` (esa carpeta es solo para el ícono y el splash de Cordova y no entra al build).
 - **Confirmación:** `ion-toast` abajo, encima de la barra, fondo `nequi-ink`, texto blanco, duración 2s.
 
 ## Checklist antes de entregar UI

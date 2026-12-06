@@ -447,14 +447,14 @@ export function row(page: Page, text: string): Locator {
   return page.locator('ion-item-sliding').filter({ hasText: text });
 }
 
-/** Desliza una fila a la derecha para mostrar sus opciones. */
-export async function swipeRight(page: Page, target: Locator): Promise<void> {
+/** Desliza una fila de derecha a izquierda para mostrar sus opciones (ver e2e/helpers.ts: usa toques por CDP). */
+export async function swipeLeft(page: Page, target: Locator): Promise<void> {
   const box = await target.boundingBox();
   if (!box) throw new Error('La fila no está visible');
   const y = box.y + box.height / 2;
-  await page.mouse.move(box.x + 10, y);
+  await page.mouse.move(box.x + box.width * 0.7, y);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.6, y, { steps: 10 });
+  await page.mouse.move(box.x + box.width * 0.3, y, { steps: 10 });
   await page.mouse.up();
 }
 
@@ -469,14 +469,14 @@ export async function longPress(page: Page, target: Locator, ms = 700): Promise<
 }
 ```
 
-Si `swipeRight` no abre las opciones, revisa el `side` de `ion-item-options` (deslizar a la derecha muestra las de `side="start"`) y prueba con más `steps` antes de cambiar la distancia.
+Si `swipeLeft` no abre las opciones, revisa el `side` de `ion-item-options` (deslizar de derecha a izquierda muestra las de `side="end"`) y prueba con más `steps` antes de cambiar la distancia.
 
 ## e2e/tasks.spec.ts (casos 1, 2 y 3)
 
 ```ts
 import { expect, test } from '@playwright/test';
 
-import { createTask, row, swipeRight } from './helpers';
+import { createTask, row, swipeLeft } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/tareas');
@@ -493,7 +493,7 @@ test('crea una tarea y la muestra en Hoy', async ({ page }) => {
 test('elimina una tarea al deslizarla', async ({ page }) => {
   await createTask(page, 'Comprar pan');
 
-  await swipeRight(page, row(page, 'Comprar pan'));
+  await swipeLeft(page, row(page, 'Comprar pan'));
   await page.getByRole('button', { name: 'Eliminar' }).click();
 
   await expect(page.getByText('Tarea eliminada')).toBeVisible();
@@ -516,7 +516,7 @@ test('marca y desmarca una tarea como completada', async ({ page }) => {
 ```ts
 import { expect, test } from '@playwright/test';
 
-import { createTask, row, swipeRight } from './helpers';
+import { createTask, row, swipeLeft } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/tareas');
@@ -534,7 +534,7 @@ test('crea la categoría al guardar una tarea', async ({ page }) => {
 
 test('elimina una categoría pasando sus tareas a otra', async ({ page }) => {
   await page.getByRole('tab', { name: 'Categorías' }).click();
-  await swipeRight(page, row(page, 'Casa'));
+  await swipeLeft(page, row(page, 'Casa'));
   await page.getByRole('button', { name: 'Eliminar' }).click();
 
   await expect(page.getByText('«Casa» tiene 2 tareas')).toBeVisible();
@@ -550,7 +550,7 @@ test('elimina una categoría pasando sus tareas a otra', async ({ page }) => {
 
 test('elimina una categoría junto con sus tareas', async ({ page }) => {
   await page.getByRole('tab', { name: 'Categorías' }).click();
-  await swipeRight(page, row(page, 'Casa'));
+  await swipeLeft(page, row(page, 'Casa'));
   await page.getByRole('button', { name: 'Eliminar' }).click();
   await page.getByText('Eliminarlas también').click();
   await page.getByRole('button', { name: 'Eliminar categoría' }).click();

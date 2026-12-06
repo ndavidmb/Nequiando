@@ -58,11 +58,11 @@ Dónde va el código → `arquitectura`. Cómo se ve → `sistema-diseno`. Texto
 
 | Operación | Regla |
 |---|---|
-| Completar | El checkbox alterna `completed`; se puede desmarcar. |
-| Eliminar tarea | Deslizar a la derecha. Sin confirmación; muestra un toast. |
+| Completar | El checkbox alterna `completed`; se puede desmarcar. Al completar (no al desmarcar) suena `awo.mp3` y sale el toast de celebración. |
+| Eliminar tarea | Deslizar de derecha a izquierda. Sin confirmación; muestra un toast. |
 | Renombrar categoría | Mantener presionado → modal. El nombre nuevo no puede estar vacío ni existir ya (misma comparación que HU3, excluyendo la propia categoría). Cambiar solo mayúsculas o tildes de la misma categoría sí se permite. Actualiza todas sus tareas y la última usada. |
-| Eliminar categoría sin tareas | Deslizar a la derecha → confirmación simple. |
-| Eliminar categoría con tareas | Deslizar a la derecha → modal con dos opciones: **reasignar** sus tareas a otra categoría existente o a "Sin categoría", o **eliminarlas** también. |
+| Eliminar categoría sin tareas | Deslizar de derecha a izquierda → confirmación simple. |
+| Eliminar categoría con tareas | Deslizar de derecha a izquierda → modal con dos opciones: **reasignar** sus tareas a otra categoría existente o a "Sin categoría", o **eliminarlas** también. |
 | Después de eliminar | Si era el filtro activo, el filtro vuelve a "Todas"; si era la última usada, se limpia. |
 | Categorías huérfanas | Una categoría sigue existiendo aunque se queden sin tareas; solo desaparece si el usuario la elimina. |
 

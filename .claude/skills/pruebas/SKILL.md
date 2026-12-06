@@ -49,8 +49,8 @@ Cada caso tiene pruebas unitarias del store y un e2e. Al terminar un caso, verif
 | # | Caso | Unitarias (store) | E2E |
 |---|---|---|---|
 | 1 | Creación de tareas | `TaskStore.add`: ignora títulos vacíos o de solo espacios; recorta espacios; fecha por defecto hoy; crea la categoría si no existe; actualiza la última usada; persiste | Crear tarea desde "Crea una tarea", ver el toast y la tarea bajo "Hoy" |
-| 2 | Eliminación de una tarea | `remove(id)` quita solo esa tarea y persiste | Deslizar a la derecha, tocar "Eliminar", ver "Tarea eliminada" y que la tarea ya no está |
-| 3 | Marcar como completada | `toggle(id)` alterna `completed`; se puede desmarcar; la tarea no cambia de grupo | Tocar el checkbox con nombre `Completar «{tarea}»` y ver que pasa a `Marcar «{tarea}» como pendiente` |
+| 2 | Eliminación de una tarea | `remove(id)` quita solo esa tarea y persiste | Deslizar de derecha a izquierda, tocar "Eliminar", ver "Tarea eliminada" y que la tarea ya no está |
+| 3 | Marcar como completada | `toggle(id)` alterna `completed`; se puede desmarcar; la tarea no cambia de grupo. En `TasksPage`, suena solo al completar (`SoundService` falso) | Tocar el checkbox con nombre `Completar «{tarea}»` y ver que pasa a `Marcar «{tarea}» como pendiente` |
 | 4 | Creación de una categoría | `ensure`: crea con el texto recortado; "cafe" reutiliza "Café"; no duplica | Crear tarea con categoría nueva y verla en la tab Categorías y en los chips |
 | 5 | Eliminar categoría moviendo sus tareas | `deleteCategory(name, destino)`: mueve a otra categoría o a `null` ("Sin categoría"); quita la categoría; resetea el filtro si era el activo; limpia la última usada si coincide | Deslizar la categoría, elegir "Pasarlas a otra categoría" y comprobar las tareas en el destino |
 | 6 | Eliminar categoría y sus tareas | `deleteCategory(name)`: borra la categoría y solo sus tareas; las demás quedan intactas | Elegir "Eliminarlas también" y comprobar que esas tareas ya no aparecen |
@@ -84,7 +84,8 @@ Fuente: `work-progress/test-driven-development.md`. Las pruebas de componentes y
 - **Persistencia:** los stores guardan sin esperar (`void this.repo.save(...)`). Después de una mutación, llama `await flush()` y verifica lo que quedó en `MemoryStorage`, porque guardar es parte de la regla.
 - **Fechas deterministas:** las funciones puras reciben `now` como parámetro (`groupByDay(tasks, now)`). En stores y componentes, usa `vi.useFakeTimers({ toFake: ['Date'] })` + `vi.setSystemTime(new Date(2026, 11, 5))` y `vi.useRealTimers()` en `afterEach`. Falsea solo `Date`: si falseas también `setTimeout`, el helper `flush()` se queda colgado. Fechas siempre `YYYY-MM-DD` locales; nunca `new Date('2026-12-05')`, que es UTC.
 - **Constructores de datos:** usa `aTask({ ... })` para crear tareas con valores por defecto y sobrescribir solo lo relevante, y `manyTasks(n)` para volumen. Los dobles y constructores compartidos viven en `src/testing/` y solo los importan los `*.spec.ts`.
-- **Dumb components:** `render(..., { inputs: { task }, on: { toggled: spy } })`, interacción con `userEvent` y `expect(spy).toHaveBeenCalledWith(...)`.
+- **Dumb components:** `render(..., { inputs: { task }, on: { toggled: spy } })`, interacción con `userEvent` y `expect(spy).toHaveBeenCalledWith(...)`. El `on` no tipa los `xChange` de un `model()`: para esos usa render por plantilla (`render('<app-input (valueChange)="spy($event)" />', { imports, componentProperties: { spy } })`).
+- **Modales de `ui/`:** asigna un doble a mano (`fixture.componentInstance.modal = { dismiss } as unknown as HTMLIonModalElement`) y verifica `dismiss(data, role)`.
 - **Pages:** `render` con `providers` que incluyan los stores reales con storage falso (o un store falso si solo verificas la conexión), y `findBy*` para esperar a que termine `load()`. `ModalController` y `ToastController` se reemplazan con `vi.fn()`.
 - No pruebes Ionic ni Angular (que `ion-checkbox` cambie de estado); prueba tu código.
 
@@ -93,7 +94,11 @@ Fuente: `work-progress/test-driven-development.md`. Las pruebas de componentes y
 - **Estado limpio:** Playwright abre un contexto nuevo por prueba, así que IndexedDB empieza vacío. No dependas del orden entre pruebas.
 - **Datos por la UI:** crea las tareas y categorías con el helper `createTask` (en las plantillas), no escribiendo en IndexedDB.
 - **Selectores por rol y texto visible**, con los textos de `voz-de-marca`: `getByRole('button', { name: 'Crear tarea' })`, `getByLabel('¿Qué tienes pendiente?')`. Nada de clases CSS ni `nth()` salvo como último recurso. Si un elemento no tiene nombre accesible, agrégale el `aria-label` del catálogo en vez de buscarlo por CSS.
-- **Gestos:** deslizar y mantener presionado se simulan con `page.mouse` en los helpers `swipeRight` y `longPress`. No los repitas en cada prueba.
+- **Gestos:** deslizar se simula con toques reales por CDP (`Input.dispatchTouchEvent`) en `swipeLeft` (de derecha a izquierda), porque en el dispositivo táctil emulado Ionic ignora el mouse; 100 px revelan la opción sin llegar al deslizamiento completo. Mantener presionado usa `page.mouse` en `longPress` (eventos de puntero). No los repitas en cada prueba.
+- **Audio:** en e2e se sustituye `HTMLMediaElement.prototype.play` con `page.addInitScript` para registrar qué se reprodujo; en unitarias, `vi.spyOn(HTMLMediaElement.prototype, 'play')` (jsdom no implementa audio) o un `SoundService` falso en los pages.
+- **Tabs:** Ionic deja en el DOM la página de la otra tab con `.ion-page-hidden`. `row()` busca solo en `.ion-page:not(.ion-page-hidden) > ion-content`, y para cambiar de tab usa `goToTab`, que espera a que termine la transición (si no, las dos páginas cuentan y falla el modo estricto).
+- **Toasts:** mientras uno sale, Ionic deja el anterior en el DOM con `aria-hidden`. Verifica un toast solo donde es el único; los helpers esperan otra señal (p. ej. que se cierre "Crea una tarea").
+- **Pantallas que entran con animación:** espera una señal de que terminó (p. ej. `toBeFocused()` del primer campo) antes de tocar `ion-toggle`; si no, el toque se pierde.
 - **Esperas:** usa los `expect` con reintento de Playwright (`toBeVisible`, `toHaveCount`). Nunca `waitForTimeout` fuera de los helpers de gestos.
 - **Un archivo por área:** `e2e/tasks.spec.ts`, `e2e/categories.spec.ts`, `e2e/filters.spec.ts`. Los helpers van en `e2e/helpers.ts`.
 - `e2e/app.spec.ts` prueba la plantilla de Ionic ("Tab 1 page"). Reemplázalo cuando exista la página de tareas.

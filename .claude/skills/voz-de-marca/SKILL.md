@@ -46,6 +46,8 @@ Nequiando habla como Nequi: **cercano, coloquial colombiano, optimista y claro.*
 | Buscador | Busca |
 | Botón de calendario (aria-label) | Filtrar por día |
 | Chip sin filtro de categoría | Todas |
+| Grupo de chips (aria-label) | Filtrar por categoría |
+| Quitar el filtro de día | Todos los días |
 | Separadores | Antiguas · Hoy · Mañana · DD/MM/AAAA |
 | Checkbox (aria-label) | Completar «{tarea}» / Marcar «{tarea}» como pendiente |
 | Opción al deslizar | Eliminar |
@@ -81,6 +83,7 @@ Estos dos textos los definió el usuario. Si crees que conviene acercarlos a la 
 | Subtítulo de cada categoría | {n} tarea / {n} tareas / Sin tareas |
 | Vacío | Aquí van a aparecer tus categorías. Las creas al guardar una tarea. |
 | Pista bajo el título (una sola vez) | Mantén presionada una categoría para cambiarle el nombre |
+| Cargando (aria-label) | Cargando tus categorías |
 
 ### Modales de categoría
 | Dónde | Texto |

@@ -277,9 +277,9 @@ export class TaskItemComponent {
 ```
 
 ```html
-<!-- Deslizar a la derecha revela las opciones del lado "start" -->
+<!-- Deslizar de derecha a izquierda revela las opciones del lado "end" -->
 <ion-item-sliding>
-  <ion-item-options side="start" (ionSwipe)="removed.emit(task().id)">
+  <ion-item-options side="end" (ionSwipe)="removed.emit(task().id)">
     <ion-item-option color="danger" expandable (click)="removed.emit(task().id)">Eliminar</ion-item-option>
   </ion-item-options>
 

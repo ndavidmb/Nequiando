@@ -14,8 +14,11 @@ Skills relacionadas: qué hace cada pantalla → `funcionalidades`; cómo se ve 
 ```
 src/app/
 ├── core/                         # Singletons transversales, sin UI de negocio
-│   └── storage/
-│       └── storage.service.ts    # Única puerta a la persistencia (@ionic/storage)
+│   ├── storage/
+│   │   └── storage.service.ts    # Única puerta a la persistencia (@ionic/storage)
+│   └── feedback/
+│       ├── toast.service.ts      # Toasts de marca; uno a la vez (el nuevo cierra el anterior)
+│       └── sound.service.ts      # Efectos de sonido (src/assets/sounds/); los llama el page
 ├── shared/                       # Reutilizable y agnóstico al dominio
 │   ├── ui/                       # Dumb components de marca: app-button/, app-input/, app-checkbox/,
 │   │                             #   app-toggle/, app-calendar/, app-list-item/, app-input-autocomplete/,
@@ -53,6 +56,11 @@ src/app/
 - Todo page está atado a una ruta y se carga con `loadComponent`. Si no tiene ruta, no es un page: es un componente de `ui/`.
 - Cada feature exporta `routes` en `<feature>.routes.ts`. `app.routes.ts` monta `shell` con las tabs y, aparte, `tareas/nueva`, para que el formulario tape la barra inferior.
 - Los modales (borrar o renombrar categoría) **no** son rutas: son componentes `ui/` que se abren con `ModalController` desde el page.
+  - `main.ts` usa `provideIonicAngular({ useSetInputAPI: true })` para que `componentProps` llegue a los `input()` de signals.
+  - El modal no inyecta `ModalController`: declara `modal?: HTMLIonModalElement` (Ionic lo asigna) y cierra con `this.modal?.dismiss(data, 'confirm')`. El page espera `onWillDismiss()`.
+  - Si una regla del modal vive en un store (p. ej. validar un nombre), el page se la pasa como función por `input()`.
+- Para limpiar un campo desde el padre, escribe en el `model` del hijo (`viewChild(AppInputComponent).value.set('')`): si el padre solo hace `signal.set('')` antes de que haya corrido un ciclo con el texto escrito, el binding no ve el cambio.
+- Un valor inicial que llega de un store asíncrono (p. ej. la última categoría) va con `linkedSignal(() => store.algo())`, no con `load().then(set)`: así no pisa lo que el usuario ya escribió.
 
 ## Smart vs. dumb
 

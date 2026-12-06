@@ -1,0 +1,68 @@
+<div class="flex max-h-[80vh] flex-col gap-4 overflow-y-auto px-4 pt-6 pb-4">
+  @if (count() === 0) {
+    <h2 class="m-0 text-xl font-bold text-nequi-ink">¿Eliminar «{{ name() }}»?</h2>
+  } @else {
+    <div class="flex flex-col gap-1">
+      <h2 class="m-0 text-xl font-bold text-nequi-ink">«{{ name() }}» tiene {{ tasksLabel() }}</h2>
+      <p class="m-0 text-base text-nequi-muted">¿Qué hacemos con ellas?</p>
+    </div>
+
+    <div class="flex flex-col gap-2" role="radiogroup" aria-label="¿Qué hacemos con ellas?">
+      <label class="flex min-h-12 items-center gap-3 rounded-xl border-[1.5px] border-nequi-line px-4 font-medium">
+        <input
+          type="radio"
+          name="action"
+          class="size-5 accent-nequi-magenta"
+          [checked]="action() === 'move'"
+          (change)="action.set('move')"
+        />
+        Pasarlas a otra categoría
+      </label>
+      <label class="flex min-h-12 items-center gap-3 rounded-xl border-[1.5px] border-nequi-line px-4 font-medium">
+        <input
+          type="radio"
+          name="action"
+          class="size-5 accent-nequi-danger"
+          [checked]="action() === 'delete'"
+          (change)="action.set('delete')"
+        />
+        Eliminarlas también
+      </label>
+    </div>
+
+    @if (action() === 'move') {
+      <div class="flex flex-col gap-1" role="radiogroup" aria-label="¿A qué categoría las pasamos?">
+        <p class="m-0 mb-1 text-sm text-nequi-muted" aria-hidden="true">¿A qué categoría las pasamos?</p>
+        <label class="flex min-h-12 items-center gap-3 px-1 text-base">
+          <input
+            type="radio"
+            name="destination"
+            class="size-5 accent-nequi-magenta"
+            [checked]="destination() === null"
+            (change)="destination.set(null)"
+          />
+          Sin categoría
+        </label>
+        @for (option of destinations(); track option) {
+          <label class="flex min-h-12 items-center gap-3 px-1 text-base">
+            <input
+              type="radio"
+              name="destination"
+              class="size-5 accent-nequi-magenta"
+              [checked]="destination() === option"
+              (change)="destination.set(option)"
+            />
+            {{ option }}
+          </label>
+        }
+      </div>
+    }
+  }
+
+  <div class="flex flex-col gap-3 pt-2">
+    <app-button variant="outline" [block]="true" (pressed)="cancel()">Mejor no</app-button>
+    <app-button variant="danger" [block]="true" (pressed)="confirm()">
+      {{ count() === 0 ? 'Eliminar' : 'Eliminar categoría' }}
+    </app-button>
+  </div>
+</div>

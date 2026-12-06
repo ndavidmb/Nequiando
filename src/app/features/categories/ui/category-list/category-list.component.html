@@ -1,0 +1,30 @@
+@for (item of items(); track item.name) {
+  <ion-item-sliding #sliding>
+    <!-- Deslizar de derecha a izquierda revela las opciones del lado "end" -->
+    <ion-item-options side="end" (ionSwipe)="remove(sliding, item.name)">
+      <ion-item-option
+        color="danger"
+        [expandable]="true"
+        class="font-semibold normal-case"
+        (click)="remove(sliding, item.name)"
+      >
+        Eliminar
+      </ion-item-option>
+    </ion-item-options>
+
+    <ion-item
+      lines="none"
+      class="[--background:transparent] [--inner-padding-end:0] [--min-height:0] [--padding-bottom:4px] [--padding-start:0]"
+    >
+      <app-list-item
+        class="min-h-[72px] w-full select-none"
+        appLongPress
+        (longPressed)="renameRequested.emit(item.name)"
+      >
+        <ion-icon slot="start" name="pricetag-outline" class="text-2xl text-nequi-magenta" aria-hidden="true" />
+        {{ item.name }}
+        <span slot="subtitle">{{ countLabel(item.count) }}</span>
+      </app-list-item>
+    </ion-item>
+  </ion-item-sliding>
+}

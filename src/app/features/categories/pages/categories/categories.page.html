@@ -1,0 +1,29 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="flex flex-col gap-1 border-b border-nequi-line px-4 pt-4 pb-3">
+      <h1 class="m-0 text-[28px] font-bold text-nequi-ink">Categorías</h1>
+      @if (items().length > 0) {
+      <p class="m-0 text-sm text-nequi-muted">Mantén presionada una categoría para cambiarle el nombre</p>
+      }
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (tasks.status() !== 'ready') {
+  <div class="flex justify-center p-8">
+    <ion-spinner name="crescent" color="primary" aria-label="Cargando tus categorías" />
+  </div>
+  } @else if (items().length === 0) {
+  <app-empty-state icon="pricetags-outline">
+    Aquí van a aparecer tus categorías. Las creas al guardar una tarea.
+  </app-empty-state>
+  } @else {
+  <app-category-list
+    class="px-4 pt-4 pb-6"
+    [items]="items()"
+    (removeRequested)="remove($event)"
+    (renameRequested)="rename($event)"
+  />
+  }
+</ion-content>

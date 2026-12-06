@@ -1,0 +1,30 @@
+<ion-tabs (ionTabsDidChange)="onTabChange($event)">
+  <ion-tab-bar
+    slot="bottom"
+    class="h-auto items-center gap-3 px-4 pt-2 pb-4 [--background:transparent] [--border:none] [contain:none]"
+  >
+    <div
+      class="flex flex-1 gap-1 rounded-2xl border border-nequi-line bg-white p-1.5 shadow-[0_4px_12px_rgba(32,0,32,0.12)]"
+    >
+      @for (item of tabs; track item.tab) {
+      <ion-tab-button
+        [tab]="item.tab"
+        class="h-[52px] flex-1 rounded-xl [--color-selected:var(--color-nequi-ink)] [--color:var(--color-nequi-ink)] [--padding-end:0] [--padding-start:0]"
+        [class.bg-nequi-lilac]="selected() === item.tab"
+      >
+        <ion-icon [name]="selected() === item.tab ? item.activeIcon : item.icon" aria-hidden="true" />
+        <ion-label [class.font-bold]="selected() === item.tab">{{ item.label }}</ion-label>
+      </ion-tab-button>
+      }
+    </div>
+
+    <button
+      type="button"
+      aria-label="Crear tarea"
+      class="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-nequi-magenta text-white shadow-[0_4px_12px_rgba(32,0,32,0.12)] active:bg-nequi-magenta-pressed"
+      (click)="createTask()"
+    >
+      <ion-icon name="add" class="text-[32px]" aria-hidden="true" />
+    </button>
+  </ion-tab-bar>
+</ion-tabs>

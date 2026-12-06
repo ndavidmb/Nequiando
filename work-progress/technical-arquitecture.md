@@ -28,9 +28,9 @@ Patrones de diseño implementados:
   4.2. El CategoryStore, que gestionará cuando se crea una categoría, se edita o se elimina.
     4.2.1. Si el usuario elimina una categoría que tiene tareas tiene dos opciones, borra la categoría y sus tareas. O reasigna una categoría a sus tareas.
 5. Pages
-  5.1. Pagina de tareas: Encargada de mostrar las tareas utilizando dumpcomponents para separar por grupos su lógica visual, utilizando los stores para obtener la información de las tareas y categorías, esta vista estará organizada con una lista de tareas, las tareas estarán separadas por día con un divider que tendrá -hoy-, -mañana-, -ayer-, -antiguas-, y a partir de ahí - MM/DD/AAAA -, a la derecha un checkbox para marcarlas como completadas. Si hago el gesto de deslizar a la derecha puedo eliminar la tarea. En la parte superior estarán los filtros: categoría, calendario, texto.
+  5.1. Pagina de tareas: Encargada de mostrar las tareas utilizando dumpcomponents para separar por grupos su lógica visual, utilizando los stores para obtener la información de las tareas y categorías, esta vista estará organizada con una lista de tareas, las tareas estarán separadas por día con un divider que tendrá -hoy-, -mañana-, -ayer-, -antiguas-, y a partir de ahí - MM/DD/AAAA -, a la derecha un checkbox para marcarlas como completadas. Si hago el gesto de deslizar de derecha a izquierda puedo eliminar la tarea; al completarla suena un audio (awo). En la parte superior estarán los filtros: categoría, calendario, texto.
     5.1.2. Separar la vista con componentes: Filtros, lista de tareas, tarea (componente concreto TaskItemComponent).
-  5.2. Página de categorías. Una lista de las categorías que se puede deslizar a la derecha y eliminar, o se puede mantener presionada y renombrar. Al eliminar debe consultar si desea reasignar categoría a las tareas o eliminarlas.
+  5.2. Página de categorías. Una lista de las categorías que se puede deslizar de derecha a izquierda y eliminar, o se puede mantener presionada y renombrar. Al eliminar debe consultar si desea reasignar categoría a las tareas o eliminarlas.
     5.2.1. Separar la vista con componentes, componentes de modales: confirmación, reasignación, lista.
 6. Servicios
   6.1. StorageService: Para este caso concreto usará @ionic/storage para almacenar la información en local.

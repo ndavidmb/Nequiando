@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
+
 import { FeatureFlagsService } from './core/storage/feature-flags.service';
 
 @Component({
@@ -11,6 +13,8 @@ import { FeatureFlagsService } from './core/storage/feature-flags.service';
 export class AppComponent implements OnInit {
   constructor(private featureFlagsService: FeatureFlagsService) {}
   ngOnInit(): void {
-    this.featureFlagsService.setup();
+    this.featureFlagsService.setup().then(() => {
+      console.log(this.featureFlagsService.flags().maintenance_mode);
+    });
   }
 }

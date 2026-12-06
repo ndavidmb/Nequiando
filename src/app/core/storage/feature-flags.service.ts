@@ -1,60 +1,56 @@
 import { Injectable, signal } from '@angular/core';
-import { FirebaseApp } from 'firebase/app';
-import {
-  fetchAndActivate,
-  getRemoteConfig,
-  getValue,
-  isSupported,
-  RemoteConfig,
-  RemoteConfigSettings,
-  Value,
-} from 'firebase/remote-config';
+import type { FirebaseApp } from 'firebase/app';
+import type { RemoteConfig, RemoteConfigSettings, Value } from 'firebase/remote-config';
+import { fetchAndActivate, getRemoteConfig, getValue, isSupported } from 'firebase/remote-config';
+
 import { app } from '../config/firebase.config';
 
 @Injectable({ providedIn: 'root' })
 export class FeatureFlagsService {
-  #remoteConfig: RemoteConfig | null = null;
+  remoteConfig = signal<RemoteConfig | null>(null);
 
   flags = signal({
-    maintenance_mode: this.#getRemoteConfigBoolean('maintenance_mode'),
+    maintenance_mode: false,
   });
 
   constructor() {}
 
-  setup() {
-    this.#initializeRemoteConfig(app);
+  async setup() {
+    await this.#initializeRemoteConfig(app);
   }
 
-  async #initializeRemoteConfig(app: FirebaseApp): Promise<RemoteConfig | null> {
+  async #initializeRemoteConfig(app: FirebaseApp): Promise<void> {
     if (!(await isSupported())) {
       console.warn('Firebase Remote Config no está soportado en este entorno.');
-      return null;
+      return;
     }
 
-    this.#remoteConfig = getRemoteConfig(app);
+    const remoteConfig = getRemoteConfig(app);
 
     const settings: RemoteConfigSettings = {
       fetchTimeoutMillis: 60_000,
       minimumFetchIntervalMillis: 60_000,
     };
 
-    this.#remoteConfig.settings = settings;
-    this.#remoteConfig.defaultConfig = {
-      maintenance_mode: false,
+    remoteConfig.settings = settings;
+    remoteConfig.defaultConfig = {
+      manteinance_mode: true,
     };
 
-    await this.#refreshRemoteConfig();
-
-    return this.#remoteConfig;
+    await this.#refreshRemoteConfig(remoteConfig);
+    this.remoteConfig.set(remoteConfig);
+    this.flags.update(() => ({
+      maintenance_mode: this.#getRemoteConfigBoolean('manteinance_mode'),
+    }));
   }
 
-  async #refreshRemoteConfig(): Promise<boolean> {
-    if (!this.#remoteConfig) {
+  async #refreshRemoteConfig(remoteConfig: RemoteConfig): Promise<boolean> {
+    if (!remoteConfig) {
       throw new Error('Remote Config no ha sido inicializado.');
     }
 
     try {
-      return await fetchAndActivate(this.#remoteConfig);
+      return await fetchAndActivate(remoteConfig);
     } catch (error) {
       console.error('Error al actualizar Firebase Remote Config:', error);
       return false;
@@ -62,11 +58,11 @@ export class FeatureFlagsService {
   }
 
   #getRemoteConfigValue(key: string): Value | null {
-    if (!this.#remoteConfig) {
+    if (!this.remoteConfig()) {
       return null;
     }
 
-    return getValue(this.#remoteConfig, key);
+    return getValue(this.remoteConfig()!, key);
   }
 
   #getRemoteConfigBoolean(key: string): boolean {

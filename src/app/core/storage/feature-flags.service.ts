@@ -34,13 +34,13 @@ export class FeatureFlagsService {
 
     remoteConfig.settings = settings;
     remoteConfig.defaultConfig = {
-      manteinance_mode: true,
+      maintenance_mode: false,
     };
 
     await this.#refreshRemoteConfig(remoteConfig);
     this.remoteConfig.set(remoteConfig);
     this.flags.update(() => ({
-      maintenance_mode: this.#getRemoteConfigBoolean('manteinance_mode'),
+      maintenance_mode: this.#getRemoteConfigBoolean('maintenance_mode'),
     }));
   }
 

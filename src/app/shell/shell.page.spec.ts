@@ -20,7 +20,7 @@ describe('ShellPage', () => {
       detectChangesOnRender: false,
     });
     const navigate = vi.spyOn(fixture.debugElement.injector.get(Router), 'navigate').mockResolvedValue(true);
-    fixture.detectChanges(); // dispara ngOnInit con el espía ya puesto
+    fixture.detectChanges(); // corre el effect del flag con el espía ya puesto
     return { navigate, flags: flags.flags, fixture };
   }
 
@@ -31,9 +31,8 @@ describe('ShellPage', () => {
       expect(navigate).toHaveBeenCalledExactlyOnceWith(['/mantenimiento']);
     });
 
-    // FALLA ESPERADA (bug conocido): en la app real Firebase responde después de que el shell abre,
-    // y ShellPage solo lee el flag una vez en ngOnInit. Quita `.fails` cuando el shell reaccione al flag.
-    it.fails('lleva al usuario a mantenimiento cuando el flag se activa después de abrir la app', async () => {
+    // En la app real Firebase responde después de que el shell abre
+    it('lleva al usuario a mantenimiento cuando el flag se activa después de abrir la app', async () => {
       const { navigate, flags, fixture } = await setup(false);
 
       flags.set({ maintenance_mode: true });

@@ -1,5 +1,4 @@
-import type { OnInit } from '@angular/core';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs, NavController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -14,7 +13,7 @@ import { FeatureFlagsService } from '../core/storage/feature-flags.service';
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
   templateUrl: 'shell.page.html',
 })
-export class ShellPage implements OnInit {
+export class ShellPage {
   private readonly nav = inject(NavController);
 
   protected readonly tabs = [
@@ -28,13 +27,13 @@ export class ShellPage implements OnInit {
     private router: Router,
   ) {
     addIcons({ add, list, listOutline, grid, gridOutline });
-  }
 
-  ngOnInit(): void {
-    console.log(this.featureFlagsService.flags().maintenance_mode);
-    if (this.featureFlagsService.flags().maintenance_mode) {
-      this.router.navigate(['/mantenimiento']);
-    }
+    // Firebase suele responder después de que el shell abre: se reacciona al flag, no se lee una sola vez
+    effect(() => {
+      if (this.featureFlagsService.flags().maintenance_mode) {
+        void this.router.navigate(['/mantenimiento']);
+      }
+    });
   }
 
   protected onTabChange(event: { tab: string }): void {

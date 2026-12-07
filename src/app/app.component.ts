@@ -13,8 +13,6 @@ import { FeatureFlagsService } from './core/storage/feature-flags.service';
 export class AppComponent implements OnInit {
   constructor(private featureFlagsService: FeatureFlagsService) {}
   ngOnInit(): void {
-    this.featureFlagsService.setup().then(() => {
-      console.log(this.featureFlagsService.flags().maintenance_mode);
-    });
+    void this.featureFlagsService.setup();
   }
 }

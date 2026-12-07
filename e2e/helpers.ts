@@ -59,7 +59,7 @@ export async function goToTab(page: Page, name: 'Tareas' | 'Categorías'): Promi
 
 /**
  * Responde las llamadas de Firebase Remote Config sin red, con el flag de mantenimiento en el valor dado.
- * Se llama antes de `page.goto`. Incluye las dos grafías de la clave mientras el servicio use `manteinance_mode`.
+ * Se llama antes de `page.goto`.
  * `latencyMs` simula la red real: Firebase responde después de que la app ya abrió.
  */
 export async function mockMaintenanceFlag(page: Page, enabled: boolean, latencyMs = 1000): Promise<void> {
@@ -76,8 +76,10 @@ export async function mockMaintenanceFlag(page: Page, enabled: boolean, latencyM
   await page.route('https://firebaseremoteconfig.googleapis.com/**', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, latencyMs));
     await route.fulfill({
+      // Sin ETag, Firebase descarga la configuración pero no la activa (fetchAndActivate devuelve false)
+      headers: { ETag: 'etag-e2e', 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'ETag' },
       json: {
-        entries: { maintenance_mode: String(enabled), manteinance_mode: String(enabled) },
+        entries: { maintenance_mode: String(enabled) },
         state: 'UPDATE',
         templateVersion: '1',
       },

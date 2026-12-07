@@ -11,9 +11,6 @@ test('muestra la pantalla de mantenimiento sin la barra de tabs', async ({ page 
 
 test.describe('flag de mantenimiento en true', () => {
   test('lleva al usuario a la pantalla de mantenimiento al abrir la app', async ({ page }) => {
-    // FALLA ESPERADA (bug conocido): ShellPage lee el flag en ngOnInit, antes de que Firebase responda,
-    // así que nunca ve el true. Quita `test.fail()` cuando el shell reaccione al flag.
-    test.fail();
     await mockMaintenanceFlag(page, true);
 
     await page.goto('/tareas');

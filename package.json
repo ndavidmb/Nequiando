@@ -53,6 +53,7 @@
     "@types/node": "^26.6.6",
     "angular-eslint": "22.6.0",
     "cordova": "^13.0.0",
+    "cordova-ios": "^8.2.0",
     "cordova-plugin-device": "2.0.2",
     "cordova-plugin-ionic-keyboard": "^2.0.5",
     "cordova-plugin-statusbar": "^2.4.2",
@@ -74,7 +75,8 @@
       "cordova-plugin-ionic-keyboard": {}
     },
     "platforms": [
-      "android"
+      "android",
+      "ios"
     ]
   }
 }
